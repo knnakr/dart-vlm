@@ -1,0 +1,23 @@
+{
+ "exp_id": "probe_8B_Boracle_v2_d1val",
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "quant": "none",
+ "dtype": "float16",
+ "adapter": null,
+ "format": "B_oracle",
+ "prompt_version": "v2",
+ "prompt_text": "PROMPT_B_ORACLE (per-image calibration)",
+ "coord_scale": 1000,
+ "image_size": 800,
+ "splits": [
+  "d1_val"
+ ],
+ "limit": 20,
+ "n_images": 20,
+ "batch": 4,
+ "max_new_tokens": 160,
+ "decoding": "greedy",
+ "seed": 0,
+ "gpu": "Tesla T4",
+ "kaggle_kernel": "Batch"
+}

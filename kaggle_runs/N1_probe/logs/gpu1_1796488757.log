@@ -1,0 +1,30 @@
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_4B_A_d1val --model 4B --format A --splits d1_val --limit 20 --batch 4
+probe_4B_A_d1val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796488766.164466      77 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:51<00:51, 51.17s/it]Fetching 2 files: 100%|██████████| 2/2 [00:51<00:00, 25.58s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.80s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:09<00:00,  4.83s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:09<00:00,  4.67s/it]
+  4/20  25.25s/img  eta 6.7 min | 'darts: 12 | total: 12'
+done /kaggle/working/results/probe_4B_A_d1val 8.9 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_4B_B_d1val --model 4B --format B --splits d1_val --limit 20 --batch 4
+probe_4B_B_d1val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796489391.532963     257 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.18s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.20s/it]
+  4/20  29.33s/img  eta 7.8 min | '{\n  "cal": [\n    470,\n    20,\n    670,\n    970,\n    20,\n    470,\n    970,\n    670\n  ],\n  "darts": [\n    250,\n    270\n  ]'
+done /kaggle/working/results/probe_4B_B_d1val 10.2 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_4B_B_d2val --model 4B --format B --splits d2_val --limit 20 --batch 4
+probe_4B_B_d2val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490023.785493     298 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.16s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.18s/it]
+  4/20  31.91s/img  eta 8.5 min | '{\n  "cal": [\n    450,\n    30,\n    650,\n    970,\n    30,\n    450,\n    970,\n    650\n  ],\n  "darts": [\n    680,\n    600,\n  '
+done /kaggle/working/results/probe_4B_B_d2val 10.5 min
+>>> python zeroshot.py --out /kaggle/working/results --exp speed_2B_B_bs1 --model 2B --format B --splits d1_val --limit 30 --batch 1
+speed_2B_B_bs1: 30 images, 0 done, 30 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490672.610249     339 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  1/30  25.43s/img  eta 12.3 min | '```json\n{\n  "cal": [\n    1000,\n    1000,\n    0,\n    0\n  ],\n  "darts": [\n    625,\n    625,\n    625,\n    625\n  ]\n}\n```'
+  11/30  27.35s/img  eta 8.7 min | '```json\n{\n  "cal": [\n    500,\n    200,\n    100,\n    150\n  ],\n  "darts": [\n    180,\n    200,\n    200,\n    200,\n    200,\n '
+  21/30  27.33s/img  eta 4.1 min | '```json\n{\n  "cal": [\n    [350, 20],\n    [750, 20],\n    [350, 750],\n    [750, 750]\n  ],\n  "darts": [\n    [200, 500],\n    '
+done /kaggle/working/results/speed_2B_B_bs1 14.0 min

@@ -1,0 +1,65 @@
+>>> python zeroshot.py --out /kaggle/working/results --exp check_2B_B_v1_fp16 --model 2B --format B --prompt_version v1 --splits d1_val --limit 20 --batch 4
+check_2B_B_v1_fp16: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796572678.914429      77 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  4.72s/img  eta 1.3 min | '```json\n{\n  "cal": [\n    500,\n    200,\n    100,\n    1000\n  ],\n  "darts": [\n    250,\n    250\n  ]\n}\n```'
+done /kaggle/working/results/check_2B_B_v1_fp16 1.0 min
+>>> python zeroshot.py --out /kaggle/working/results --exp check_2B_B_v1_fp32 --model 2B --format B --prompt_version v1 --dtype fp32 --splits d1_val --limit 8 --batch 4
+check_2B_B_v1_fp32: 8 images, 0 done, 8 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796572827.602365     228 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/8  2.98s/img  eta 0.2 min | '```json\n{\n  "cal": [\n    1000,\n    1000,\n    0,\n    0\n  ],\n  "darts": [\n    350,\n    400\n  ]\n}\n```'
+done /kaggle/working/results/check_2B_B_v1_fp32 0.5 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_2B_A_v2_d1val --model 2B --format A --splits d1_val --limit 20 --batch 4
+probe_2B_A_v2_d1val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796572873.566172     269 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  0.94s/img  eta 0.3 min | 'darts: T14, D12, B | total: 15'
+done /kaggle/working/results/probe_2B_A_v2_d1val 0.3 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_2B_B_v2_d1val --model 2B --format B --splits d1_val --limit 20 --batch 4
+probe_2B_B_v2_d1val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796572904.515642     310 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  1.87s/img  eta 0.5 min | '```json\n{\n  "cal": [\n    [300, 30],\n    [800, 30],\n    [300, 800],\n    [800, 800]\n  ],\n  "darts": [\n    [230, 280]\n  ]\n}'
+done /kaggle/working/results/probe_2B_B_v2_d1val 0.7 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_2B_A_v2_d2val --model 2B --format A --splits d2_val --limit 20 --batch 4
+probe_2B_A_v2_d2val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796572959.255128     330 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  0.99s/img  eta 0.3 min | 'darts: D1, D2, D3 | total: 15'
+done /kaggle/working/results/probe_2B_A_v2_d2val 0.3 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_2B_B_v2_d2val --model 2B --format B --splits d2_val --limit 20 --batch 4
+probe_2B_B_v2_d2val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796572991.604960     371 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  2.18s/img  eta 0.6 min | '```json\n{\n  "cal": [\n    [450, 40],\n    [850, 40],\n    [850, 800],\n    [450, 800]\n  ],\n  "darts": [\n    [720, 575],\n    '
+done /kaggle/working/results/probe_2B_B_v2_d2val 0.7 min
+>>> python train_lora.py --out /kaggle/working/out --exp trial_B_fp16 --model 2B --format B --max_steps 20 --save_steps 20
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796573045.833143     412 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+trainable params 17,432,576 / 1,238,994,944
+input tokens: 879 | supervised tokens: 68
+supervised text: '{"cal": [[444,126],[556,872],[128,558],[873,442]], "darts": [[341,554],[312,564],[200,634]]}<|im_end|>\n'
+target text    : '{"cal": [[444,126],[556,872],[128,558],[873,442]], "darts": [[341,554],[312,564],[200,634]]}'
+  0%|          | 0/20 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/20  21.3s/step  est. total 0.12 h
+  5%|▌         | 1/20 [00:23<07:22, 23.31s/it]step 2/20  20.9s/step  est. total 0.12 h
+ 10%|█         | 2/20 [00:43<06:28, 21.61s/it]step 3/20  20.8s/step  est. total 0.12 h
+ 15%|█▌        | 3/20 [01:04<06:01, 21.25s/it]step 4/20  21.3s/step  est. total 0.12 h
+ 20%|██        | 4/20 [01:26<05:43, 21.45s/it]step 5/20  21.4s/step  est. total 0.12 h
+ 25%|██▌       | 5/20 [01:47<05:22, 21.53s/it] 30%|███       | 6/20 [02:10<05:05, 21.82s/it] 35%|███▌      | 7/20 [02:31<04:41, 21.67s/it] 40%|████      | 8/20 [02:53<04:19, 21.65s/it] 45%|████▌     | 9/20 [03:14<03:57, 21.56s/it]step 10/20  21.5s/step  est. total 0.12 h
+ 50%|█████     | 10/20 [03:35<03:34, 21.47s/it]                                                50%|█████     | 10/20 [03:35<03:34, 21.47s/it] 55%|█████▌    | 11/20 [03:57<03:12, 21.41s/it] 60%|██████    | 12/20 [04:18<02:50, 21.37s/it] 65%|██████▌   | 13/20 [04:39<02:29, 21.37s/it] 70%|███████   | 14/20 [05:01<02:08, 21.36s/it]{'loss': 0.9358, 'grad_norm': 0.820629894733429, 'learning_rate': 0.00012454854871407994, 'epoch': 0.01}
+step 15/20  21.4s/step  est. total 0.12 h
+ 75%|███████▌  | 15/20 [05:22<01:46, 21.36s/it] 80%|████████  | 16/20 [05:43<01:25, 21.35s/it] 85%|████████▌ | 17/20 [06:05<01:04, 21.34s/it] 90%|█████████ | 18/20 [06:26<00:42, 21.35s/it] 95%|█████████▌| 19/20 [06:47<00:21, 21.35s/it]step 20/20  21.4s/step  est. total 0.12 h
+100%|██████████| 20/20 [07:09<00:00, 21.36s/it]                                               100%|██████████| 20/20 [07:09<00:00, 21.36s/it]                                               100%|██████████| 20/20 [07:09<00:00, 21.36s/it]100%|██████████| 20/20 [07:09<00:00, 21.49s/it]
+{'loss': 0.4956, 'grad_norm': 0.6203325986862183, 'learning_rate': 1.3638696597277679e-06, 'epoch': 0.03}
+{'train_runtime': 429.7743, 'train_samples_per_second': 0.745, 'train_steps_per_second': 0.047, 'train_loss': 0.7156591176986694, 'epoch': 0.03}
+saved adapter -> /kaggle/working/out/trial_B_fp16/adapter  (0.12 h)
+>>> python zeroshot.py --out /kaggle/working/results --exp speed_2B_B_v2_bs1 --model 2B --format B --splits d1_val --limit 30 --batch 1
+speed_2B_B_v2_bs1: 30 images, 0 done, 30 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796573502.716023     446 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  1/30  5.26s/img  eta 2.5 min | '```json\n{\n  "cal": [\n    [350, 20],\n    [750, 20],\n    [350, 800],\n    [750, 800]\n  ],\n  "darts": [\n    [630, 460],\n    '
+  11/30  4.84s/img  eta 1.5 min | '```json\n{\n  "cal": [\n    [350, 20],\n    [750, 20],\n    [350, 800],\n    [750, 800]\n  ],\n  "darts": [\n    [170, 500],\n    '
+  21/30  4.72s/img  eta 0.7 min | '```json\n{\n  "cal": [\n    [300, 30],\n    [700, 30],\n    [300, 700],\n    [700, 700]\n  ],\n  "darts": [\n    [200, 500],\n    '
+done /kaggle/working/results/speed_2B_B_v2_bs1 2.4 min

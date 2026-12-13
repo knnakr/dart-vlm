@@ -1,0 +1,39 @@
+{
+ "format": "A",
+ "coord_scale": 1000.0,
+ "prompt_version": "v2",
+ "splits": {
+  "d1_test": {
+   "n": 2000,
+   "PCS": 40.75,
+   "PCS_CI95_wilson": [
+    38.616204788642975,
+    42.91926188696651
+   ],
+   "MASE": 11.1755,
+   "MASE_CI95_bootstrap": [
+    10.5394,
+    11.8325125
+   ],
+   "MASE_parsed_only": 11.1755,
+   "parse_error_rate": 0.0,
+   "sec_per_image_mean": 0.9704151102900505
+  },
+  "d2_test": {
+   "n": 150,
+   "PCS": 27.333333333333332,
+   "PCS_CI95_wilson": [
+    20.834036087778667,
+    34.96465555349391
+   ],
+   "MASE": 11.173333333333334,
+   "MASE_CI95_bootstrap": [
+    9.2065,
+    13.14
+   ],
+   "MASE_parsed_only": 11.173333333333334,
+   "parse_error_rate": 0.0,
+   "sec_per_image_mean": 1.043013748327891
+  }
+ }
+}

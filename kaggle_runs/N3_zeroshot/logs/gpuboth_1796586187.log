@@ -1,0 +1,146 @@
+>>> python zeroshot.py --out /kaggle/working/results --exp E1_8B_A --model 8B --format A --splits d1_test d2_test --batch 4
+E1_8B_A: 2150 images, 0 done, 2150 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796586196.096532     375 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [01:10<03:30, 70.01s/it]Fetching 4 files:  50%|█████     | 2/4 [01:10<00:57, 28.99s/it]Fetching 4 files: 100%|██████████| 4/4 [01:10<00:00, 17.57s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:16<00:49, 16.57s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:36<00:36, 18.32s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:55<00:19, 19.03s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:07<00:00, 15.87s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:07<00:00, 16.76s/it]
+  4/2150  1.97s/img  eta 70.3 min | 'darts: T20, T20, T20 | total: 60'
+  44/2150  1.74s/img  eta 61.1 min | 'darts: none | total: 0'
+  84/2150  1.78s/img  eta 61.3 min | 'darts: none | total: 0'
+  124/2150  1.81s/img  eta 61.3 min | 'darts: D19, D19, D19 | total: 57'
+  164/2150  1.83s/img  eta 60.4 min | 'darts: 1 | total: 1'
+  204/2150  1.83s/img  eta 59.3 min | 'darts: D19, D19, D19 | total: 57'
+  244/2150  1.83s/img  eta 58.2 min | 'darts: 1, 1, 1 | total: 3'
+  284/2150  1.83s/img  eta 57.0 min | 'darts: D19, D19, D19 | total: 57'
+  324/2150  1.83s/img  eta 55.7 min | 'darts: T20, T20, T20 | total: 60'
+  364/2150  1.83s/img  eta 54.4 min | 'darts: T20, T20, T20 | total: 60'
+  404/2150  1.83s/img  eta 53.2 min | 'darts: 19, 19, 19 | total: 57'
+  444/2150  1.83s/img  eta 51.9 min | 'darts: none | total: 0'
+  484/2150  1.82s/img  eta 50.7 min | 'darts: 19, 19, 19 | total: 57'
+  524/2150  1.82s/img  eta 49.4 min | 'darts: D19, D19, D19 | total: 57'
+  564/2150  1.82s/img  eta 48.2 min | 'darts: 18, 18, 18 | total: 54'
+  604/2150  1.82s/img  eta 46.9 min | 'darts: none | total: 0'
+  644/2150  1.82s/img  eta 45.6 min | 'darts: D19, D19, D19 | total: 57'
+  684/2150  1.81s/img  eta 44.3 min | 'darts: none | total: 0'
+  724/2150  1.81s/img  eta 43.1 min | 'darts: 1, 1, 1 | total: 3'
+  764/2150  1.81s/img  eta 41.9 min | 'darts: T20, D18, D18 | total: 66'
+  804/2150  1.81s/img  eta 40.7 min | 'darts: none | total: 0'
+  844/2150  1.81s/img  eta 39.5 min | 'darts: 18 | total: 18'
+  884/2150  1.81s/img  eta 38.3 min | 'darts: 18, 18, 18 | total: 54'
+  924/2150  1.81s/img  eta 37.1 min | 'darts: none | total: 0'
+  964/2150  1.81s/img  eta 35.8 min | 'darts: 18, 18, 18 | total: 54'
+  1004/2150  1.81s/img  eta 34.6 min | 'darts: D19, D19, D19 | total: 57'
+  1044/2150  1.81s/img  eta 33.4 min | 'darts: 18, 18, 18 | total: 54'
+  1084/2150  1.81s/img  eta 32.2 min | 'darts: 18, 18, 18 | total: 54'
+  1124/2150  1.81s/img  eta 31.0 min | 'darts: 18, 18, 18 | total: 54'
+  1164/2150  1.81s/img  eta 29.8 min | 'darts: T20 | total: 60'
+  1204/2150  1.81s/img  eta 28.6 min | 'darts: 15, 15, 15 | total: 45'
+  1244/2150  1.81s/img  eta 27.3 min | 'darts: none | total: 0'
+  1284/2150  1.81s/img  eta 26.1 min | 'darts: none | total: 0'
+  1324/2150  1.81s/img  eta 24.9 min | 'darts: D19, D19, D19 | total: 57'
+  1364/2150  1.81s/img  eta 23.7 min | 'darts: 18, 18, 18 | total: 54'
+  1404/2150  1.81s/img  eta 22.5 min | 'darts: 18, 18, 18 | total: 54'
+  1444/2150  1.81s/img  eta 21.3 min | 'darts: T20, T20, T20 | total: 60'
+  1484/2150  1.81s/img  eta 20.1 min | 'darts: D18, D18, D18 | total: 54'
+  1524/2150  1.81s/img  eta 18.9 min | 'darts: T20 | total: 60'
+  1564/2150  1.81s/img  eta 17.6 min | 'darts: none | total: 0'
+  1604/2150  1.81s/img  eta 16.4 min | 'darts: T20, T20, T20 | total: 60'
+  1644/2150  1.81s/img  eta 15.2 min | 'darts: 18, 18, 18 | total: 54'
+  1684/2150  1.81s/img  eta 14.0 min | 'darts: T20, T20, T20 | total: 60'
+  1724/2150  1.81s/img  eta 12.8 min | 'darts: none | total: 0'
+  1764/2150  1.81s/img  eta 11.6 min | 'darts: none | total: 0'
+  1804/2150  1.81s/img  eta 10.4 min | 'darts: 18, 18, 18 | total: 54'
+  1844/2150  1.81s/img  eta 9.2 min | 'darts: none | total: 0'
+  1884/2150  1.81s/img  eta 8.0 min | 'darts: 20, 18, 18 | total: 56'
+  1924/2150  1.81s/img  eta 6.8 min | 'darts: 19, 19, 19 | total: 57'
+  1964/2150  1.81s/img  eta 5.6 min | 'darts: none | total: 0'
+  2004/2150  1.81s/img  eta 4.4 min | 'darts: D19, D19, D19 | total: 57'
+  2044/2150  1.81s/img  eta 3.2 min | 'darts: D19, D19, D19 | total: 57'
+  2084/2150  1.81s/img  eta 2.0 min | 'darts: D19, D19, D19 | total: 57'
+  2124/2150  1.81s/img  eta 0.8 min | 'darts: none | total: 0'
+done /kaggle/working/results/E1_8B_A 64.8 min
+>>> python zeroshot.py --out /kaggle/working/results --exp E2_8B_B --model 8B --format B --splits d1_test d2_test --batch 4
+E2_8B_B: 2150 images, 0 done, 2150 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796590251.443877     524 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:08<00:24,  8.23s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:19<00:19,  9.88s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:36<00:13, 13.32s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:46<00:00, 12.02s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:46<00:00, 11.68s/it]
+  4/2150  6.04s/img  eta 216.0 min | '```json\n{\n  "cal": [\n    [499, 100],\n    [499, 900],\n    [100, 499],\n    [900, 499]\n  ],\n  "darts": [\n    [475, 175],\n  '
+  44/2150  4.85s/img  eta 170.4 min | '{\n  "cal": [\n    [499, 49],\n    [499, 950],\n    [49, 499],\n    [950, 499]\n  ],\n  "darts": []\n}'
+  84/2150  4.79s/img  eta 164.8 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [768, 484],\n    '
+  124/2150  4.77s/img  eta 161.0 min | '```json\n{\n  "cal": [\n    [499, 100],\n    [499, 900],\n    [100, 499],\n    [900, 499]\n  ],\n  "darts": [\n    [830, 675],\n  '
+  164/2150  4.76s/img  eta 157.4 min | '```json\n{\n  "cal": [\n    [499, 49],\n    [499, 949],\n    [49, 499],\n    [949, 499]\n  ],\n  "darts": [\n    [328, 488]\n  ]\n}'
+  204/2150  4.74s/img  eta 153.8 min | '```json\n{\n  "cal": [\n    [499, 49],\n    [499, 949],\n    [49, 499],\n    [949, 499]\n  ],\n  "darts": [\n    [528, 800],\n    '
+  244/2150  4.74s/img  eta 150.6 min | '```json\n{\n  "cal": [\n    [499, 100],\n    [499, 900],\n    [100, 499],\n    [900, 499]\n  ],\n  "darts": [\n    [450, 480],\n  '
+  284/2150  4.74s/img  eta 147.3 min | '```json\n{\n  "cal": [\n    [499, 49],\n    [499, 950],\n    [49, 499],\n    [950, 499]\n  ],\n  "darts": [\n    [602, 762],\n    '
+  324/2150  4.73s/img  eta 144.0 min | '```json\n{\n  "cal": [\n    [499, 100],\n    [499, 900],\n    [100, 499],\n    [900, 499]\n  ],\n  "darts": [\n    [500, 199],\n  '
+  364/2150  4.73s/img  eta 140.8 min | '```json\n{\n  "cal": [\n    [340, 100],\n    [660, 900],\n    [100, 660],\n    [800, 340]\n  ],\n  "darts": [\n    [470, 120],\n  '
+  404/2150  4.73s/img  eta 137.7 min | '```json\n{\n  "cal": [\n    [340, 100],\n    [660, 900],\n    [100, 660],\n    [700, 340]\n  ],\n  "darts": [\n    [470, 340],\n  '
+  444/2150  4.73s/img  eta 134.6 min | '```json\n{\n  "cal": [\n    [499, 100],\n    [499, 900],\n    [100, 499],\n    [900, 499]\n  ],\n  "darts": [\n    [512, 312],\n  '
+  484/2150  4.73s/img  eta 131.4 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [558, 758],\n    '
+  524/2150  4.73s/img  eta 128.3 min | '```json\n{\n  "cal": [\n    [347, 100],\n    [653, 900],\n    [100, 653],\n    [800, 347]\n  ],\n  "darts": [\n    [740, 750],\n  '
+  564/2150  4.73s/img  eta 125.1 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [197, 567],\n    '
+  604/2150  4.73s/img  eta 121.9 min | '```json\n{\n  "cal": [\n    [499, 100],\n    [499, 900],\n    [100, 499],\n    [900, 499]\n  ],\n  "darts": [\n    [260, 375],\n  '
+  644/2150  4.73s/img  eta 118.8 min | '```json\n{\n  "cal": [\n    [347, 100],\n    [653, 900],\n    [100, 653],\n    [899, 347]\n  ],\n  "darts": [\n    [666, 717],\n  '
+  684/2150  4.73s/img  eta 115.6 min | '```json\n{\n  "cal": [\n    [350, 100],\n    [650, 900],\n    [100, 650],\n    [700, 350]\n  ],\n  "darts": [\n    [400, 820],\n  '
+  724/2150  4.73s/img  eta 112.5 min | '```json\n{\n  "cal": [\n    [277, 100],\n    [723, 900],\n    [100, 623],\n    [800, 377]\n  ],\n  "darts": [\n    [480, 577],\n  '
+  764/2150  4.73s/img  eta 109.3 min | '```json\n{\n  "cal": [\n    [500, 100],\n    [500, 900],\n    [100, 500],\n    [900, 500]\n  ],\n  "darts": [\n    [530, 275],\n  '
+  804/2150  4.73s/img  eta 106.1 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [148, 500],\n    '
+  844/2150  4.73s/img  eta 102.9 min | '```json\n{\n  "cal": [\n    [497, 10],\n    [607, 987],\n    [10, 607],\n    [987, 497]\n  ],\n  "darts": [\n    [328, 328]\n  ]\n}'
+  884/2150  4.73s/img  eta 99.8 min | '```json\n{\n  "cal": [\n    [497, 48],\n    [500, 950],\n    [48, 500],\n    [950, 500]\n  ],\n  "darts": [\n    [170, 500],\n    '
+  924/2150  4.73s/img  eta 96.6 min | '```json\n{\n  "cal": [\n    [499, 31],\n    [499, 969],\n    [31, 499],\n    [969, 499]\n  ],\n  "darts": [\n    [300, 875],\n    '
+  964/2150  4.73s/img  eta 93.4 min | '```json\n{\n  "cal": [\n    [497, 100],\n    [497, 900],\n    [100, 497],\n    [900, 497]\n  ],\n  "darts": [\n    [427, 250],\n  '
+  1004/2150  4.73s/img  eta 90.3 min | '```json\n{\n  "cal": [\n    [347, 48],\n    [653, 957],\n    [48, 653],\n    [957, 347]\n  ],\n  "darts": [\n    [630, 668],\n    '
+  1044/2150  4.72s/img  eta 87.1 min | '```json\n{\n  "cal": [\n    [497, 48],\n    [678, 957],\n    [100, 678],\n    [878, 497]\n  ],\n  "darts": [\n    [508, 307],\n   '
+  1084/2150  4.72s/img  eta 83.9 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [572, 198],\n    '
+  1124/2150  4.72s/img  eta 80.8 min | '```json\n{\n  "cal": [\n    [375, 48],\n    [625, 948],\n    [48, 375],\n    [948, 625]\n  ],\n  "darts": [\n    [488, 675],\n    '
+  1164/2150  4.72s/img  eta 77.6 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [562, 192],\n    '
+  1204/2150  4.72s/img  eta 74.4 min | '```json\n{\n  "cal": [\n    [400, 20],\n    [600, 800],\n    [200, 600],\n    [800, 400]\n  ],\n  "darts": [\n    [720, 720],\n   '
+  1244/2150  4.72s/img  eta 71.3 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": []\n}\n```'
+  1284/2150  4.72s/img  eta 68.1 min | '```json\n{\n  "cal": [\n    [499, 100],\n    [499, 900],\n    [100, 499],\n    [900, 499]\n  ],\n  "darts": [\n    [728, 72],\n   '
+  1324/2150  4.72s/img  eta 64.9 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [778, 548],\n    '
+  1364/2150  4.72s/img  eta 61.8 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [778, 666],\n    '
+  1404/2150  4.72s/img  eta 58.6 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [520, 550],\n    '
+  1444/2150  4.71s/img  eta 55.5 min | '```json\n{\n  "cal": [\n    [688, 73],\n    [688, 927],\n    [100, 688],\n    [899, 688]\n  ],\n  "darts": [\n    [458, 317],\n   '
+  1484/2150  4.71s/img  eta 52.3 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [648, 250],\n    '
+  1524/2150  4.71s/img  eta 49.2 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [600, 150],\n    '
+  1564/2150  4.71s/img  eta 46.0 min | '```json\n{\n  "cal": [\n    [499, 20],\n    [499, 980],\n    [20, 499],\n    [980, 499]\n  ],\n  "darts": [\n    [630, 792],\n    '
+  1604/2150  4.71s/img  eta 42.9 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [360, 170],\n    '
+  1644/2150  4.71s/img  eta 39.8 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [823, 530],\n    '
+  1684/2150  4.71s/img  eta 36.6 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [488, 472],\n    '
+  1724/2150  4.71s/img  eta 33.5 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [484, 184],\n    '
+  1764/2150  4.71s/img  eta 30.3 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [562, 244],\n    '
+  1804/2150  4.71s/img  eta 27.2 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [197, 528],\n    '
+  1844/2150  4.71s/img  eta 24.0 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [720, 72],\n    ['
+  1884/2150  4.71s/img  eta 20.9 min | '```json\n{\n  "cal": [\n    [499, 10],\n    [499, 990],\n    [10, 499],\n    [990, 499]\n  ],\n  "darts": [\n    [488, 233],\n    '
+  1924/2150  4.71s/img  eta 17.7 min | '```json\n{\n  "cal": [\n    [347, 73],\n    [653, 937],\n    [73, 653],\n    [927, 737]\n  ],\n  "darts": [\n    [382, 653],\n    '
+  1964/2150  4.71s/img  eta 14.6 min | '```json\n{\n  "cal": [\n    [278, 100],\n    [620, 900],\n    [100, 620],\n    [620, 380]\n  ],\n  "darts": [\n    [520, 780],\n  '
+  2004/2150  4.71s/img  eta 11.5 min | '```json\n{\n  "cal": [\n    [477, 68],\n    [657, 930],\n    [130, 550],\n    [820, 500]\n  ],\n  "darts": [\n    [220, 560],\n   '
+  2044/2150  4.71s/img  eta 8.3 min | '```json\n{\n  "cal": [\n    [499, 31],\n    [499, 969],\n    [31, 499],\n    [969, 499]\n  ],\n  "darts": [\n    [472, 308],\n    '
+  2084/2150  4.71s/img  eta 5.2 min | '```json\n{\n  "cal": [\n    [499, 32],\n    [499, 968],\n    [127, 499],\n    [873, 499]\n  ],\n  "darts": [\n    [638, 218],\n   '
+  2124/2150  4.71s/img  eta 2.0 min | '{\n  "cal": [\n    [499, 100],\n    [499, 900],\n    [100, 499],\n    [900, 499]\n  ],\n  "darts": []\n}'
+done /kaggle/working/results/E2_8B_B 168.9 min
+>>> python zeroshot.py --out /kaggle/working/results --exp speed_8B_A_bs1 --model 8B --format A --splits d1_val --limit 30 --batch 1
+speed_8B_A_bs1: 30 images, 0 done, 30 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796600450.955283     548 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:18<00:56, 18.70s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:37<00:37, 18.56s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:44<00:13, 13.56s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:49<00:00, 10.01s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:49<00:00, 12.34s/it]
+  1/30  3.96s/img  eta 1.9 min | 'darts: D19, B, 5 | total: 24'
+  11/30  2.55s/img  eta 0.8 min | 'darts: 1, 1, 1 | total: 3'
+  21/30  2.44s/img  eta 0.4 min | 'darts: 18, 1, 1 | total: 20'
+done /kaggle/working/results/speed_8B_A_bs1 1.2 min
+>>> python zeroshot.py --out /kaggle/working/results --exp speed_8B_B_bs1 --model 8B --format B --splits d1_val --limit 30 --batch 1
+speed_8B_B_bs1: 30 images, 0 done, 30 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796600593.126038     572 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:15,  5.26s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:16<00:17,  8.78s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:33<00:12, 12.46s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:42<00:00, 11.01s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:42<00:00, 10.53s/it]
+  1/30  17.21s/img  eta 8.3 min | '```json\n{\n  "cal": [\n    [499, 49],\n    [499, 950],\n    [49, 499],\n    [950, 499]\n  ],\n  "darts": [\n    [641, 478],\n    '
+  11/30  9.73s/img  eta 3.1 min | '```json\n{\n  "cal": [\n    [499, 49],\n    [499, 950],\n    [49, 499],\n    [950, 499]\n  ],\n  "darts": [\n    [270, 550],\n    '
+  21/30  9.47s/img  eta 1.4 min | '```json\n{\n  "cal": [\n    [148, 148],\n    [852, 852],\n    [148, 852],\n    [852, 148]\n  ],\n  "darts": [\n    [170, 612],\n  '
+done /kaggle/working/results/speed_8B_B_bs1 4.8 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_8B_Boracle_v2_d1val --model 8B --format B_oracle --splits d1_val --limit 20 --batch 4
+probe_8B_Boracle_v2_d1val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796600949.009036     596 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:18<00:54, 18.04s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:29<00:28, 14.03s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:37<00:11, 11.44s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:42<00:00,  8.86s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:42<00:00, 10.63s/it]
+  4/20  2.98s/img  eta 0.8 min | '```json\n{"darts": [[247, 288]]}\n```'
+done /kaggle/working/results/probe_8B_Boracle_v2_d1val 0.9 min

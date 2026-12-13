@@ -1,0 +1,217 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\newcommand{\pcs}{\mbox{PCS}}
+
+\begin{document}
+
+\title{Dart Score Estimation from a Single Image:\\ Can Vision-Language Models Point Precisely Enough?}
+
+\author{\IEEEauthorblockN{Hakan Berkiten, Kenan Akar, Emirhan Atar}
+\IEEEauthorblockA{Department of Computer Engineering, Akdeniz University, Antalya, Turkey}}
+
+\maketitle
+
+\begin{abstract}
+Scoring a dart throw from a photo requires locating each dart tip to within a few millimetres, because a tip on the other side of a wire changes the score.
+We study whether a general vision-language model (VLM), Qwen3-VL, can do this, and compare two output formats: \emph{direct} (the model names the regions and the total) and \emph{point-then-score} (the model outputs the board's calibration points and the dart tips, and a fixed geometric function computes the score).
+On the DeepDarts dataset, zero-shot models (2B/4B/8B) are no better than constant baselines (best 15.6\% exact-score accuracy).
+QLoRA fine-tuning of the 2B model on 12k images raises accuracy to 69.5\% with point-then-score versus 50.8\% with direct scoring ($p\approx10^{-56}$), reproducible across seeds.
+On an unseen board and camera the model drops to about 20\%; continuing training on 830 images of the new setup gives 51.3\%, against 84.0\% for the task-specific DeepDarts detector.
+Ablations show that input resolution and model size matter, augmentation does not, and accuracy grows log-linearly with data.
+An error analysis shows that the remaining errors are almost entirely boundary errors: 45\% of darts within 1\,mm of a wire get the wrong region versus 3\% beyond 8\,mm.
+\end{abstract}
+
+\section{Introduction}
+Automatic dart scoring needs millimetre-level localization: the treble and double rings are 8\,mm wide, the 20 sectors are separated by thin wires, and a dart on the wrong side of a wire changes the score (e.g.\ T20\,=\,60 vs.\ T1\,=\,3).
+DeepDarts~\cite{deepdarts} solved this with a task-specific keypoint detector (YOLOv4-tiny) that finds four board calibration points and the dart tips, and computes the score geometrically.
+Vision-language models (VLMs) such as Qwen3-VL~\cite{qwen3vl} are general, but are known to read values well while localizing poorly~\cite{measurebench}: neighbouring image patches are merged into one token, and coordinates are produced as text.
+Chess board recognition shows a similar pattern of poor zero-shot and strong fine-tuned results~\cite{chessqueries}, but a chess board is a coarse $8\times8$ grid.
+To our knowledge, VLMs have not been evaluated on dart scoring, a real-world task that needs continuous, mm-level localization.
+We ask three questions:
+\textbf{RQ1} How accurate are zero-shot VLMs?
+\textbf{RQ2} Is it better to ask for the score directly, or for points that a geometric function turns into a score?
+\textbf{RQ3} How much of the gap to DeepDarts does LoRA fine-tuning~\cite{lora} close, especially on an unseen camera and board?
+Our contributions are a complete benchmark of Qwen3-VL on DeepDarts with the official splits and scoring, a paired comparison of the two output formats, six ablations, and an error analysis that locates the remaining errors.
+
+\section{Data, Scoring and Metrics}
+\textbf{Data.} We use the DeepDarts dataset~\cite{deepdarts} ($800\times800$ crops around the board) with its official session-based splits: D1 (iPhone, face-on; 12{,}000/1{,}000/2{,}000 train/val/test) and D2 (a different board, DSLR, varied angles; 830/70/150).
+Each image is labelled with four calibration points (where the outer double ring meets the 5/20, 17/3, 8/11 and 13/6 sector boundaries) and 0--3 dart tips, normalized to $[0,1]$.
+
+\textbf{Scoring.} We copied DeepDarts' scoring functions (with attribution): a homography from the four calibration points maps the board to a face-on view, the ring follows from the distance to the centre (BDO dimensions) and the sector from the angle.
+Labels and predictions are scored by the same function.
+\emph{Sanity check (E0)}: feeding the labels as predictions gives 100\% accuracy on every split, and our scoring agrees with the original code on all 16{,}050 images.
+A degenerate predicted board (singular homography) counts as an invalid prediction with score 0.
+
+\textbf{Metrics.} The main metric is PCS~\cite{deepdarts}, the percentage of images whose predicted total equals the true total, with 95\% Wilson intervals~\cite{wilson}.
+MASE is the mean absolute score error (an unparsable answer counts as score 0).
+We also report the parse error rate, keypoint errors in pixels ($800\times800$; darts matched by Hungarian matching~\cite{hungarian}) and inference time.
+Paired comparisons on the same test images use the exact McNemar test~\cite{mcnemar}; we write ``$a$ vs.\ $b$'' for the number of images only the first or only the second model gets right.
+
+\section{Method}
+\textbf{Output formats.} \emph{Format~A (direct)}: the model answers \texttt{darts: T20, 20, D6 | total: 92}, and only the total is evaluated.
+\emph{Format~B (point-then-score)}: the model answers JSON with the four calibration points and the dart tips in integer coordinates on a $[0,1000]$ grid, and our scoring function computes the total.
+Format~B removes the arithmetic and the ring/sector rules from the model; its quantization ceiling (labels rounded to the grid) is 99.7\% (D1) / 99.3\% (D2) PCS.
+Qwen3-VL already uses $[0,1000]$ coordinates natively, which we verified on 20 validation images.
+Training targets list darts top-to-bottom; the few label points outside the crop are clipped (they still score 0).
+The prompts were revised \emph{once} on validation images (adding an explicit answer example) and then frozen; zero-shot and fine-tuned models use the same prompt, with greedy decoding.
+
+\textbf{Fine-tuning.} We use QLoRA~\cite{qlora}: a 4-bit NF4 base model, LoRA rank 16, $\alpha=32$, dropout 0.05 on all linear layers of the language model (17.4\,M trainable parameters); the vision encoder and the merger stay frozen.
+We train with learning rate $2\cdot10^{-4}$ (cosine, 3\% warm-up), effective batch 16, 1 epoch, fp16 and seed 0, with the loss on the answer tokens only.
+Every run has a fixed budget and the final adapter is tested, so the validation sets are not used for model selection and the test sets were never used during development.
+All runs used free Kaggle T4 GPUs (about 38 GPU hours in total).
+
+\textbf{Experiments.} E1/E2: zero-shot Qwen3-VL-2B/4B/8B-Instruct in Format A/B.
+E3/E4: 2B + QLoRA on D1 train in Format A/B, tested on D1 and on D2 without D2 training.
+E5: as DeepDarts does for D2, the E3/E4 adapters continue training on D2 train (3 epochs, 156 steps).
+A1--A6 are ablations (Sec.~\ref{sec:abl}).
+
+\begin{table}[t]
+\centering
+\caption{Main results: PCS (\%) and MASE on the full test sets (D1: 2{,}000, D2: 150 images). PCS 95\% CI: about $\pm2$ points on D1 and up to $\pm8$ on D2. s/img: batch 1, one T4. $^\dagger$D1 after D2 training (forgetting).}
+\label{tab:main}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Method & Fmt & \multicolumn{2}{c}{PCS $\uparrow$} & \multicolumn{2}{c}{MASE $\downarrow$} & s/img\\
+ & & D1 & D2 & D1 & D2 & \\
+\midrule
+DeepDarts~\cite{deepdarts} (D1 / D2 model) & -- & 94.7 & 84.0 & -- & -- & --\\
+Constant ``0'' & -- & 8.8 & 0.7 & 22.8 & 33.8 & --\\
+Constant ``19'' (train median) & -- & 3.8 & 1.3 & 14.5 & 18.4 & --\\
+\midrule
+Qwen3-VL-2B zero-shot & A & 2.8 & 1.3 & 23.5 & 26.8 & 1.4\\
+Qwen3-VL-2B zero-shot & B & 5.0 & 0.0 & 23.3 & 25.7 & 4.9\\
+Qwen3-VL-4B zero-shot & A & 9.6 & 1.3 & 21.6 & 21.4 & 1.8\\
+Qwen3-VL-4B zero-shot & B & 15.6 & 4.7 & 17.9 & 18.1 & 5.5\\
+Qwen3-VL-8B zero-shot & A & 8.8 & 1.3 & 24.8 & 25.0 & 2.4\\
+Qwen3-VL-8B zero-shot & B & 7.5 & 8.7 & 27.0 & 20.8 & 9.5\\
+\midrule
+2B + QLoRA, D1 (E3) & A & 50.8 & 19.3 & 8.73 & 12.83 & 2.2\\
+2B + QLoRA, D1 (E4) & B & \textbf{69.5} & 22.7 & \textbf{5.95} & 13.57 & 6.9\\
+\quad same, seed 1 & B & 69.5 & 17.3 & 5.98 & 15.09 & --\\
+2B + QLoRA, D1$\to$D2 (E5) & A & 40.8$^\dagger$ & 27.3 & 11.18$^\dagger$ & 11.17 & 2.2\\
+2B + QLoRA, D1$\to$D2 (E5) & B & 48.1$^\dagger$ & \textbf{51.3} & 9.54$^\dagger$ & \textbf{7.34} & 6.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_errors}
+\caption{Typical errors of E4 (green circles/squares: ground truth; red: prediction; titles give regions and totals). From left: ring error (treble read as single), adjacent-sector error, missing dart, and the D1 calibration template applied to a D2 image.}
+\label{fig:errors}
+\end{figure*}
+
+\section{Results}
+Table~\ref{tab:main} gives the main results. Parse errors are at most 1.9\% for zero-shot models and 0.0\% after fine-tuning.
+
+\textbf{RQ1: zero-shot.} Zero-shot VLMs are at the level of trivial baselines.
+Always answering 0 gives 8.8\% PCS on D1 (many boards hold few darts), and always answering the training median gives a lower MASE (14.5) than any model.
+Only 4B in Format~B (15.6\%) clearly beats the constant.
+Size does not help: 4B is better than 8B on D1 in both formats.
+The predicted boards are template-like (median calibration error 84--100\,px for 4B/8B, 262--403\,px for 2B), and 61\% of 4B's wrong images have a missing dart.
+
+\textbf{RQ2: direct vs.\ point-then-score (A1).} After fine-tuning, point-then-score is much better: 69.5\% vs.\ 50.8\% on D1 (McNemar 112 vs.\ 487, $p\approx10^{-56}$), with MASE 5.95 vs.\ 8.73.
+The gap grows with the number of darts: with 1/2/3 darts PCS is 75.8/47.2/29.0\% for A and 87.2/68.5/52.7\% for B, because the direct format must get every region and the sum right in one pass.
+On D2 before D2 training the difference is not significant (17 vs.\ 22, $p=0.52$); after D2 training B wins there too (51.3\% vs.\ 27.3\%, 46 vs.\ 10, $p\approx10^{-6}$).
+Format~B is slower (longer answers: 6.9 vs.\ 2.2\,s per image).
+
+\textbf{RQ3: fine-tuning and the new domain.} Fine-tuning closes most of the gap on D1: from 5.0\% (2B zero-shot, B) to 69.5\%, against 94.7\% for DeepDarts.
+The result is reproducible: a second seed also gives 69.5\% (MASE 5.98), and the two seeds disagree on about 11\% of the images in equal numbers (109 vs.\ 108).
+On the unseen D2 setup accuracy drops to about 20\%, and here the seeds differ (22.7\% vs.\ 17.3\%, $p=0.04$), so small differences on D2 before D2 training should not be over-interpreted.
+One reason is the board: D1 crops are centred, so the model learns an almost constant calibration (1.0\,px error on D1) that is 20\,px off on D2.
+Re-scoring E4's dart tips with the true calibration raises D2 from 22.7\% to 36.0\% (D1 unchanged).
+Continuing training on D2 (E5) more than doubles D2 accuracy to 51.3\% (4 vs.\ 47, $p\approx10^{-10}$), with median calibration and tip errors of 6.9 and 3.8\,px, but it costs 21 points on D1 (forgetting).
+DeepDarts also uses a separate D2 model, so E5 is the fair comparison: 51.3\% vs.\ 84.0\%.
+
+\section{Ablations}\label{sec:abl}
+All ablations use Format~B, the 2B model and 3{,}000 D1 training images (A3's middle point) unless stated otherwise, and are compared with that model on the same images (Table~\ref{tab:abl}).
+
+\begin{table}[t]
+\centering
+\caption{Ablations at 3k D1 training images (Format B). Dart px: median tip error on D1. $p$: McNemar vs.\ the 3k base model on D1 test (paired).}
+\label{tab:abl}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant & D1 PCS & D2 PCS & dart px & $p$ (D1)\\
+\midrule
+Base: 2B, 800\,px, 3k & 56.8 & 16.0 & 10.0 & --\\
+A2: true board in prompt & 59.1 & 28.7 & 9.3 & 0.009\\
+A4: 4B model & \textbf{67.2} & 24.0 & 6.7 & $3\cdot10^{-19}$\\
+A5: 448\,px input & 42.6 & 0.7 & 18.0 & $2\cdot10^{-29}$\\
+A6: rotation + colour aug. & 56.9 & 16.0 & 10.2 & 0.95\\
+\midrule
+A3: 1k / 3k / 12k images & \multicolumn{4}{l}{41.8 / 56.8 / 69.5 \quad (D2: 3.3 / 16.0 / 22.7)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A2 -- board or darts?} We separated the two error sources in two ways.
+(i) Without training, we re-score predicted tips with the true calibration. This barely changes D1 after fine-tuning (69.5\,$\to$\,69.7\%), but raises D2 for E4 (22.7\,$\to$\,36.0\%) and E5 (51.3\,$\to$\,60.0\%), and zero-shot 8B on D1 (7.5\,$\to$\,24.7\%).
+(ii) As specified, we trained a model that gets the true calibration points in the prompt and predicts only the tips. It beats the base model (D1 124 vs.\ 170, $p=0.009$; D2 7 vs.\ 26, $p=0.001$) and also beats the base model re-scored with the true board (D2 20.7 vs.\ 28.7\%, $p=0.02$), and its D2 tips are more accurate (median 21.0 vs.\ 16.9\,px).
+So predicting the board and the darts in one answer costs some tip accuracy. Even with a perfect board, however, D1 accuracy is only 59\%: \emph{locating the darts is the main bottleneck}.
+
+\textbf{A3 -- data.} PCS grows about linearly with the logarithm of the training-set size (Fig.~\ref{fig:size}) and is not saturated at 12k.
+The gain comes from the darts (median tip error 16.5\,$\to$\,10.0\,$\to$\,6.6\,px, dart-count accuracy 71\,$\to$\,80\,$\to$\,88\%); the board is already learned at 1k.
+Even 1k images (21 minutes of training) beat every zero-shot model (41.8\% vs.\ 15.6\%).
+
+\textbf{A4 -- size.} Unlike zero-shot, size helps after fine-tuning: 4B trained on 3k images nearly matches 2B trained on 12k (67.2\% vs.\ 69.5\%; D2 24.0\% vs.\ 22.7\%, $p=0.86$), but trains 2.3$\times$ slower per step.
+
+\textbf{A5 -- resolution.} At 448\,px (196 instead of 625 visual tokens) the tip error almost doubles; D1 loses 14 points and D2 almost everything, while the board is still found (1.8\,px). Small tips need the visual tokens.
+
+\textbf{A6 -- augmentation.} Rotation ($\pm15^\circ$, label points rotated with the image, which leaves the scores unchanged) and brightness/contrast jitter have no effect on either set (144 vs.\ 146 on D1). They do not produce the change of board and viewpoint that D2 needs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig_data_size}
+\caption{A3: PCS vs.\ number of D1 training images (Format B, 2B, 95\% Wilson CIs), with the 4B (A4) and true-board (A2) models at 3k.}
+\label{fig:size}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig_wire}
+\caption{Share of matched darts assigned to the wrong region (true calibration) vs.\ distance of the true tip to the nearest wire.}
+\label{fig:wire}
+\end{figure}
+
+\section{Error Analysis}
+We assign each wrong image of the best D1 model (E4, 609 wrong of 2{,}000) one primary cause, checked in this order: parse failure; wrong number of darts; board only (the image is correct when scored with the true calibration); and otherwise the dart regions, computed with the true calibration after Hungarian matching.
+For D1 the causes are:
+ring error 36.5\%, sector error 28.2\% (97.8\% of them in the \emph{adjacent} sector), both 10.2\%, missing dart 16.6\%, extra dart 5.7\%, board 2.8\%, parse 0\% (Fig.~\ref{fig:errors}).
+The seed-1 model has the same profile.
+Most ring errors confuse neighbouring rings (treble$\leftrightarrow$single 140 darts, double$\leftrightarrow$single 90, double$\leftrightarrow$outside 79).
+
+\textbf{Errors happen at the wires.} Fig.~\ref{fig:wire} plots the region error per dart against the distance of the true tip to the nearest wire (in mm, BDO dimensions).
+For E4 on D1 it falls from 44.7\% below 1\,mm to 3.1\% beyond 8\,mm. The median tip error of 6.6\,px corresponds to about 3--4\,mm on the board, so darts close to a wire are often placed on the wrong side.
+The fine-tuned model has therefore learned \emph{what} and \emph{where} roughly. What remains is the precision problem the task is known for, together with occlusion (missing darts; D2 test images mostly contain three darts).
+The zero-shot picture is different: 61\% of 4B's wrong images miss a dart.
+On D2 before D2 training the board causes 22\% of the errors and only 43\% of sector errors are adjacent (large errors); after E5 the profile is again boundary-dominated (83\% adjacent) plus 27\% missing darts.
+
+\section{Conclusion}
+General VLMs cannot score darts zero-shot, but a 2B model fine-tuned with QLoRA on a free GPU reaches 69.5\% PCS on D1 (DeepDarts: 94.7\%) and 51.3\% on a new setup after brief adaptation (DeepDarts: 84.0\%).
+Asking the model for points and computing the score with geometry is clearly better than asking for the score.
+The remaining gap is a localization gap at the wires, not a recognition gap, and the ablations point the same way: more visual tokens, a larger model and more data all reduce tip error, while augmentation does not.
+Higher input resolution, joint D1+D2 training to avoid forgetting, and a regression head for coordinates instead of text are natural next steps.
+\emph{Limitations:} one seed for most runs (the main D1 result was repeated), a 150-image D2 test set, and 4-bit inference times measured on a T4.
+
+\begin{thebibliography}{9}
+\bibitem{deepdarts} W.~McNally, P.~Walters, K.~Vats, A.~Wong, and J.~McPhee, ``DeepDarts: Modeling keypoints as objects for automatic scorekeeping in darts using a single camera,'' in \emph{Proc. CVPR Workshops}, 2021, pp.~4542--4551.
+\bibitem{measurebench} Lin \emph{et al.}, ``Do vision-language models measure up? Benchmarking visual measurement reading with MeasureBench,'' in \emph{Proc. CVPR}, 2026, pp.~38544--38553.
+\bibitem{chessqueries} Seytre, ``ChessQueries: Toward better chess board recognition,'' arXiv:2608.30762, 2026.
+\bibitem{qwen3vl} Bai \emph{et al.}, ``Qwen3-VL technical report,'' arXiv:2511.21631, 2025.
+\bibitem{lora} E.~J.~Hu \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. ICLR}, 2022.
+\bibitem{qlora} T.~Dettmers, A.~Pagnoni, A.~Holtzman, and L.~Zettlemoyer, ``QLoRA: Efficient finetuning of quantized LLMs,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{wilson} E.~B.~Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Statist. Assoc.}, vol.~22, no.~158, pp.~209--212, 1927.
+\bibitem{mcnemar} Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp.~153--157, 1947.
+\bibitem{hungarian} H.~W.~Kuhn, ``The Hungarian method for the assignment problem,'' \emph{Naval Res. Logist. Quart.}, vol.~2, pp.~83--97, 1955.
+\end{thebibliography}
+
+\end{document}

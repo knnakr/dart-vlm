@@ -1,0 +1,42 @@
+# --- large / regenerable data ---
+data/cropped_images/
+kaggle_upload/
+share/
+results/E0_perfect_*/
+figures/visual_check/
+
+# --- model weights and training checkpoints ---
+**/adapter/
+**/checkpoint-*/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# --- raw model text (already inside predictions.jsonl as raw_output) ---
+raw_outputs.jsonl
+
+# --- third-party / course documents (linked in README instead) ---
+reference/
+DL_Project_Proposal.pdf
+Dart_VLM_Experiment_Guidelines.pdf
+
+# --- Python / env ---
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# --- LaTeX build files ---
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# --- secrets / local ---
+.kaggle/
+kaggle.json
+.env
+.claude/

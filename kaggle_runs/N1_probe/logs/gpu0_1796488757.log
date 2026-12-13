@@ -1,0 +1,64 @@
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_2B_A_d1val --model 2B --format A --splits d1_val --limit 20 --batch 4
+probe_2B_A_d1val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796488766.137465      76 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  24.71s/img  eta 6.6 min | 'darts: T12, D14, S16, S18, S20 | total: 5'
+done /kaggle/working/results/probe_2B_A_d1val 8.3 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_2B_B_d1val --model 2B --format B --splits d1_val --limit 20 --batch 4
+probe_2B_B_d1val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796489358.056432     237 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  27.35s/img  eta 7.3 min | '```json\n{\n  "cal": [\n    1000,\n    1000,\n    0,\n    0\n  ],\n  "darts": [\n    250,\n    250\n  ]\n}\n```'
+done /kaggle/working/results/probe_2B_B_d1val 8.9 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_2B_A_d2val --model 2B --format A --splits d2_val --limit 20 --batch 4
+probe_2B_A_d2val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796489910.764247     278 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  25.10s/img  eta 6.7 min | 'darts: T18, T17, T16, T15, T14, T13, T12, T11, T10, T9, T8, T7, T6, T5, T4, T3, T2, T1 | total: 17'
+done /kaggle/working/results/probe_2B_A_d2val 8.2 min
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_2B_B_d2val --model 2B --format B --splits d2_val --limit 20 --batch 4
+probe_2B_B_d2val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490418.146365     319 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  27.18s/img  eta 7.2 min | '```json\n{\n  "cal": [\n    1000,\n    1000,\n    0,\n    0\n  ],\n  "darts": [\n    700,\n    700,\n    700,\n    700,\n    700,\n   '
+done /kaggle/working/results/probe_2B_B_d2val 9.1 min
+>>> python train_lora.py --out /kaggle/working/out --exp trial_B --model 2B --format B --max_steps 50 --save_steps 50
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490978.505021     359 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+trainable params 17,432,576 / 1,238,994,944
+input tokens: 809 | supervised tokens: 68
+supervised text: '{"cal": [[444,126],[556,872],[128,558],[873,442]], "darts": [[341,554],[312,564],[200,634]]}<|im_end|>\n'
+target text    : '{"cal": [[444,126],[556,872],[128,558],[873,442]], "darts": [[341,554],[312,564],[200,634]]}'
+  0%|          | 0/50 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  2%|▏         | 1/50 [06:46<5:32:05, 406.63s/it]  4%|▍         | 2/50 [13:28<5:23:01, 403.79s/it]  6%|▌         | 3/50 [20:10<5:15:38, 402.96s/it]  8%|▊         | 4/50 [26:52<5:08:48, 402.79s/it]step 5/50  402.1s/step  est. total 5.58 h
+ 10%|█         | 5/50 [33:34<5:01:48, 402.41s/it] 12%|█▏        | 6/50 [40:17<4:55:13, 402.58s/it] 14%|█▍        | 7/50 [47:01<4:48:52, 403.08s/it] 16%|█▌        | 8/50 [53:45<4:42:20, 403.35s/it] 18%|█▊        | 9/50 [1:00:27<4:35:15, 402.83s/it] 20%|██        | 10/50 [1:07:10<4:28:31, 402.79s/it]                                                     20%|██        | 10/50 [1:07:10<4:28:31, 402.79s/it] 22%|██▏       | 11/50 [1:13:52<4:21:49, 402.81s/it] 24%|██▍       | 12/50 [1:20:34<4:14:49, 402.37s/it] 26%|██▌       | 13/50 [1:27:16<4:08:02, 402.22s/it] 28%|██▊       | 14/50 [1:33:58<4:01:23, 402.32s/it] 30%|███       | 15/50 [1:40:39<3:54:26, 401.89s/it] 32%|███▏      | 16/50 [1:47:22<3:47:54, 402.20s/it] 34%|███▍      | 17/50 [1:54:05<3:41:22, 402.49s/it] 36%|███▌      | 18/50 [2:00:48<3:34:41, 402.54s/it] 38%|███▊      | 19/50 [2:07:30<3:27:57, 402.49s/it]{'loss': 1.018, 'grad_norm': 0.8547073006629944, 'learning_rate': 0.00018968727415326884, 'epoch': 0.01}
+step 20/50  402.5s/step  est. total 5.59 h
+ 40%|████      | 20/50 [2:14:13<3:21:19, 402.64s/it]                                                     40%|████      | 20/50 [2:14:13<3:21:19, 402.64s/it] 42%|████▏     | 21/50 [2:20:56<3:14:38, 402.70s/it] 44%|████▍     | 22/50 [2:27:39<3:07:59, 402.83s/it] 46%|████▌     | 23/50 [2:34:22<3:01:13, 402.74s/it] 48%|████▊     | 24/50 [2:41:05<2:54:32, 402.80s/it] 50%|█████     | 25/50 [2:47:48<2:47:56, 403.06s/it] 52%|█████▏    | 26/50 [2:54:34<2:41:32, 403.83s/it] 54%|█████▍    | 27/50 [3:01:18<2:34:52, 404.03s/it] 56%|█████▌    | 28/50 [3:08:03<2:28:14, 404.28s/it] 58%|█████▊    | 29/50 [3:14:50<2:21:42, 404.90s/it] 60%|██████    | 30/50 [3:21:35<2:15:03, 405.19s/it]                                                     60%|██████    | 30/50 [3:21:35<2:15:03, 405.19s/it] 62%|██████▏   | 31/50 [3:28:20<2:08:13, 404.90s/it] 64%|██████▍   | 32/50 [3:35:02<2:01:12, 404.05s/it] 66%|██████▌   | 33/50 [3:41:43<1:54:15, 403.29s/it] 68%|██████▊   | 34/50 [3:48:27<1:47:33, 403.35s/it] 70%|███████   | 35/50 [3:55:11<1:40:53, 403.55s/it] 72%|███████▏  | 36/50 [4:01:54<1:34:07, 403.40s/it] 74%|███████▍  | 37/50 [4:08:40<1:27:33, 404.11s/it] 76%|███████▌  | 38/50 [4:15:26<1:20:57, 404.78s/it] 78%|███████▊  | 39/50 [4:22:13<1:14:21, 405.62s/it] 80%|████████  | 40/50 [4:29:00<1:07:40, 406.01s/it]                                                     80%|████████  | 40/50 [4:29:00<1:07:40, 406.01s/it] 82%|████████▏ | 41/50 [4:35:46<1:00:51, 405.75s/it] 84%|████████▍ | 42/50 [4:42:31<54:04, 405.60s/it]   86%|████████▌ | 43/50 [4:49:17<47:19, 405.71s/it] 88%|████████▊ | 44/50 [4:56:04<40:36, 406.15s/it] 90%|█████████ | 45/50 [5:02:50<33:50, 406.01s/it] 92%|█████████▏| 46/50 [5:09:34<27:01, 405.43s/it] 94%|█████████▍| 47/50 [5:16:16<20:13, 404.45s/it] 96%|█████████▌| 48/50 [5:22:58<13:27, 403.78s/it] 98%|█████████▊| 49/50 [5:29:40<06:43, 403.29s/it]{'loss': 0.4773, 'grad_norm': 0.4127814471721649, 'learning_rate': 0.00014422886902190014, 'epoch': 0.03}
+{'loss': 0.4182, 'grad_norm': 0.5860978960990906, 'learning_rate': 8.049096779838719e-05, 'epoch': 0.04}
+{'loss': 0.3916, 'grad_norm': 0.490054190158844, 'learning_rate': 2.4816019252102273e-05, 'epoch': 0.05}
+step 50/50  403.6s/step  est. total 5.61 h
+100%|██████████| 50/50 [5:36:24<00:00, 403.38s/it]                                                  100%|██████████| 50/50 [5:36:24<00:00, 403.38s/it]                                                  100%|██████████| 50/50 [5:36:24<00:00, 403.38s/it]100%|██████████| 50/50 [5:36:24<00:00, 403.70s/it]
+{'loss': 0.4149, 'grad_norm': 0.4891968369483948, 'learning_rate': 2.141076761396521e-07, 'epoch': 0.07}
+{'train_runtime': 20184.9257, 'train_samples_per_second': 0.04, 'train_steps_per_second': 0.002, 'train_loss': 0.5439821767807007, 'epoch': 0.07}
+saved adapter -> /kaggle/working/out/trial_B/adapter  (5.61 h)
+>>> python zeroshot.py --out /kaggle/working/results --exp probe_trialB_d1val --model 2B --quant 4bit --adapter /kaggle/working/out/trial_B/adapter --format B --splits d1_val --limit 20 --batch 4
+probe_trialB_d1val: 20 images, 0 done, 20 to go
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796511193.900376     393 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  4/20  23.49s/img  eta 6.3 min | '{"cal": [[441,128],[559,872],[128,559],[872,441]], "darts": [[270,285]]}'
+done /kaggle/working/results/probe_trialB_d1val 8.1 min
+>>> python train_lora.py --out /kaggle/working/out --exp trial_A --model 2B --format A --max_steps 20 --save_steps 20
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796511700.532127     413 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+trainable params 17,432,576 / 1,238,994,944
+input tokens: 778 | supervised tokens: 19
+supervised text: 'darts: 8, 8, 8 | total: 24<|im_end|>\n'
+target text    : 'darts: 8, 8, 8 | total: 24'
+  0%|          | 0/20 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  5%|▌         | 1/20 [06:45<2:08:19, 405.25s/it] 10%|█         | 2/20 [13:28<2:01:14, 404.12s/it] 15%|█▌        | 3/20 [20:10<1:54:13, 403.14s/it] 20%|██        | 4/20 [26:51<1:47:18, 402.38s/it]step 5/20  401.6s/step  est. total 2.23 h
+ 25%|██▌       | 5/20 [33:33<1:40:32, 402.16s/it] 30%|███       | 6/20 [40:13<1:33:41, 401.55s/it] 35%|███▌      | 7/20 [46:53<1:26:53, 401.04s/it] 40%|████      | 8/20 [53:33<1:20:06, 400.56s/it] 45%|████▌     | 9/20 [1:00:13<1:13:25, 400.46s/it] 50%|█████     | 10/20 [1:06:54<1:06:45, 400.51s/it]                                                     50%|█████     | 10/20 [1:06:54<1:06:45, 400.51s/it] 55%|█████▌    | 11/20 [1:13:35<1:00:07, 400.80s/it] 60%|██████    | 12/20 [1:20:16<53:27, 400.91s/it]   65%|██████▌   | 13/20 [1:26:57<46:46, 400.92s/it] 70%|███████   | 14/20 [1:33:38<40:05, 400.97s/it] 75%|███████▌  | 15/20 [1:40:19<33:24, 400.87s/it] 80%|████████  | 16/20 [1:46:59<26:42, 400.73s/it] 85%|████████▌ | 17/20 [1:53:40<20:01, 400.64s/it] 90%|█████████ | 18/20 [2:00:22<13:22, 401.06s/it] 95%|█████████▌| 19/20 [2:07:04<06:41, 401.31s/it]{'loss': 0.6794, 'grad_norm': 0.7477715611457825, 'learning_rate': 0.00012454854871407994, 'epoch': 0.01}
+step 20/20  401.0s/step  est. total 2.23 h
+100%|██████████| 20/20 [2:13:46<00:00, 401.56s/it]                                                  100%|██████████| 20/20 [2:13:46<00:00, 401.56s/it]                                                  100%|██████████| 20/20 [2:13:47<00:00, 401.56s/it]100%|██████████| 20/20 [2:13:47<00:00, 401.35s/it]
+{'loss': 0.5145, 'grad_norm': 0.8040116429328918, 'learning_rate': 1.3638696597277679e-06, 'epoch': 0.03}
+{'train_runtime': 8027.0111, 'train_samples_per_second': 0.04, 'train_steps_per_second': 0.002, 'train_loss': 0.5969528675079345, 'epoch': 0.03}
+saved adapter -> /kaggle/working/out/trial_A/adapter  (2.23 h)

@@ -1,0 +1,32 @@
+{
+ "exp_id": "trial_B",
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "quant": "4bit-nf4",
+ "dtype": "bfloat16",
+ "format": "B",
+ "prompt_version": "v1",
+ "train_splits": [
+  "d1_train"
+ ],
+ "train_n": 12000,
+ "epochs": 1.0,
+ "max_steps": 50,
+ "lr": 0.0002,
+ "scheduler": "cosine",
+ "warmup_ratio": 0.03,
+ "per_device_bs": 4,
+ "grad_acc": 4,
+ "eff_bs": 16,
+ "lora": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "targets": ".*language_model.*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$"
+ },
+ "trainable_params": 17432576,
+ "image_size": 800,
+ "aug": false,
+ "init_adapter": null,
+ "seed": 0,
+ "gpu": "Tesla T4"
+}

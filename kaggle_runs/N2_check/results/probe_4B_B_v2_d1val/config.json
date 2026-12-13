@@ -1,0 +1,23 @@
+{
+ "exp_id": "probe_4B_B_v2_d1val",
+ "model": "Qwen/Qwen3-VL-4B-Instruct",
+ "quant": "none",
+ "dtype": "float16",
+ "adapter": null,
+ "format": "B",
+ "prompt_version": "v2",
+ "prompt_text": "This is a photo of a steel-tip dartboard. Return JSON with:\n\"cal\": the 4 calibration points on the outer edge of the double ring, in this order: [boundary 5/20 (top), boundary 17/3 (bottom), boundary 8/11 (left), boundary 13/6 (right)];\n\"darts\": the tip of every dart stuck in the board.\nUse integer coordinates in [0, 1000] relative to image width and height.\nEach point is [x, y]. Answer only with JSON in this form:\n{\"cal\": [[x, y], [x, y], [x, y], [x, y]], \"darts\": [[x, y], ...]}\nThere are at most 3 darts; if there are none, use \"darts\": [].",
+ "coord_scale": 1000,
+ "image_size": 800,
+ "splits": [
+  "d1_val"
+ ],
+ "limit": 20,
+ "n_images": 20,
+ "batch": 4,
+ "max_new_tokens": 160,
+ "decoding": "greedy",
+ "seed": 0,
+ "gpu": "Tesla T4",
+ "kaggle_kernel": "Batch"
+}

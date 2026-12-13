@@ -1,0 +1,23 @@
+{
+ "format": "A",
+ "coord_scale": 1000.0,
+ "prompt_version": "v2",
+ "splits": {
+  "d1_val": {
+   "n": 30,
+   "PCS": 46.666666666666664,
+   "PCS_CI95_wilson": [
+    30.232127224128234,
+    63.857986718474955
+   ],
+   "MASE": 9.166666666666666,
+   "MASE_CI95_bootstrap": [
+    5.166666666666667,
+    13.666666666666666
+   ],
+   "MASE_parsed_only": 9.166666666666666,
+   "parse_error_rate": 0.0,
+   "sec_per_image_mean": 2.2054749886194864
+  }
+ }
+}

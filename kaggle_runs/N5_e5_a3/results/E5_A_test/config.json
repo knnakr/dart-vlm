@@ -1,0 +1,24 @@
+{
+ "exp_id": "E5_A_test",
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "quant": "4bit",
+ "dtype": "float16",
+ "adapter": "/kaggle/working/out/E5_A/adapter",
+ "format": "A",
+ "prompt_version": "v2",
+ "prompt_text": "This is a photo of a steel-tip dartboard. For every dart stuck in the board (at most 3), give its region (e.g. T20 = treble 20, D6 = double 6, 20 = single 20, B = outer bull 25, DB = bullseye 50, 0 = outside). Then give the total.\nAnswer exactly in this format: darts: <r1>, <r2>, <r3> | total: <number>\nIf there are no darts, answer: darts: none | total: 0",
+ "coord_scale": 1000,
+ "image_size": 800,
+ "splits": [
+  "d2_test",
+  "d1_test"
+ ],
+ "limit": null,
+ "n_images": 2150,
+ "batch": 4,
+ "max_new_tokens": 96,
+ "decoding": "greedy",
+ "seed": 0,
+ "gpu": "Tesla T4",
+ "kaggle_kernel": "Batch"
+}

@@ -1,0 +1,29 @@
+{
+ "format": "B",
+ "coord_scale": 1000.0,
+ "prompt_version": "v1",
+ "splits": {
+  "d1_val": {
+   "n": 20,
+   "PCS": 5.0,
+   "PCS_CI95_wilson": [
+    0.8881219432873135,
+    23.613589351256675
+   ],
+   "MASE": 17.55,
+   "MASE_CI95_bootstrap": [
+    12.1,
+    23.00374999999998
+   ],
+   "MASE_parsed_only": 16.894736842105264,
+   "parse_error_rate": 5.0,
+   "kp_err_cal_px_mean": 131.28077426688816,
+   "kp_err_cal_px_median": 78.21385995254792,
+   "kp_err_dart_px_mean": 38.241523270508694,
+   "kp_err_dart_px_median": 30.50493714048686,
+   "dart_count_accuracy": 78.94736842105263,
+   "invalid_cal_rate": 0.0,
+   "sec_per_image_mean": 41.13678699731827
+  }
+ }
+}
